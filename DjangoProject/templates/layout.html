@@ -1,3 +1,4 @@
+{% load static tailwind_tags %}
 {% load static %}
 
 <!DOCTYPE html>
@@ -11,11 +12,12 @@
         {% endblock title %}
     </title>
     <link rel ='stylesheet' href = "{% static 'style.css' %}">
-</head>    
+     {% tailwind_css %}   
 </head>
 <body>
     <nav>This is our navbar</nav>
     {% block content %}{% endblock  %}
+    
     
     
 </body>
