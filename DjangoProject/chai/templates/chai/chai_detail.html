@@ -7,8 +7,43 @@ Chai detail page
 {% block content %}
 <h1> Chai detail page </h1>
 
-<h3>{{chai.description}}</h3>
+<div class="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-6">
 
+  <!-- Tea Card -->
+  <div class="max-w-sm bg-white rounded-2xl shadow-lg overflow-hidden">
+    
+    <!-- Image -->
+    <img src="{{ chai.image.url }}" alt="{{ chai.name }}" 
+         class="w-full h-60 object-cover">
+
+    <!-- Content -->
+    <div class="p-4">
+      
+      <!-- Tea Name -->
+      <h2 class="text-xl font-bold text-gray-800 text-center">
+        {{ chai.name }}
+      </h2>
+
+      <!-- Description -->
+      <p class="text-gray-600 text-center mt-2">
+        {{ chai.description }}
+      </p>
+
+      <!-- Price -->
+      <p class="text-center text-green-600 font-semibold mt-3">
+        {{ chai.price }}
+      </p>
+
+    </div>
+  </div> 
+ <div class="text-center mt-6">
+  <a href="{% url 'all_chai' %}" 
+     class="inline-block px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700">
+    ← Back
+  </a>
+</div>
+
+</div>
 
 {% endblock  %}
 
