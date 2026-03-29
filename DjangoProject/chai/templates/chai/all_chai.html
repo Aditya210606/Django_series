@@ -1,31 +1,39 @@
-{% extends "layout.html" %} 
+{% extends "layout.html" %}
 
-{% block title %} 
-Chai page 
+{% block title %}
+Chai page
 {% endblock title %}
 
 {% block content %}
-<h1>All chai for you</h1>
-<div class="grid grid-cols-3 gap-4 p-4 m-4">
-  
 
+<h1 class="text-center text-3xl font-bold mb-6">All chai for you</h1>
+
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
 
 {% for chai in chais %}
- <div class = "bg-blue-800 p-5">
-    <img class = "rounded shadow-lg" src = "{{chai.image.url}}" alt="">
-    <h3 class = "text-2xl font-bold">{{chai.name}} </h3>
-    <p>price = {{chai.price}}
-    <a href = "{% url 'chai_detail' chai.id %}">
-        <button
-            type="button"
-            class="inline-flex items-center w-[100%] justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
-            {{chai.type}} - {{chai.id}}
+ <div class="bg-blue-800 rounded-xl shadow-lg overflow-hidden hover:scale-105 transition">
+
+    <!-- Image -->
+    <img class="w-full h-48 object-cover" 
+         src="{{chai.image.url}}" alt="">
+
+    <!-- Content -->
+    <div class="p-4 text-center">
+      <h3 class="text-xl font-bold">{{chai.name}}</h3>
+      <p class="mt-1">price = ${{chai.price}}</p>
+
+      <!-- Button -->
+      <div class="mt-3">
+        <a href="{% url 'chai_detail' chai.id %}" 
+           class="inline-block px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+          {{chai.type}} - {{chai.id}}
+        </a>
+      </div>
     </div>
-   
 
-{% endfor %} 
+  </div>
+{% endfor %}
+
 </div>
-{% endblock  %}
 
-
-   
+{% endblock %}
